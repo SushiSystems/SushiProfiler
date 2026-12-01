@@ -41,7 +41,7 @@ also be the string `"all"`: every period after the warm-up is recorded, with no 
 | `buffers` key | Range | Default | Holds |
 | --- | --- | --- | --- |
 | `ring_events` | 64 to 2^24 | 65 536 | Events per thread ring, rounded up to a power of two |
-| `attribute_bytes` | 0 to 2^32 | 1 048 576 | Reserved for a limit on the bytes of span attributes per period; read and range-checked, but nothing applies it yet (RW-6) |
+| `attribute_bytes` | 0 to 2^32 | 1 048 576 | Reserved for a limit on the bytes of span attributes per period; read and range-checked, but nothing applies it yet (B-6) |
 | `linger_ms` | 0 to 60 000 | 100 | How long a period stays open after its end for late events |
 
 | `record` key | Range | Default | Holds |

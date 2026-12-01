@@ -9,7 +9,7 @@ Every test uses fixed inputs and exact expected values.
   spread; the jitter of fixed series.
 - `test_bootstrap.cpp`: the same seed gives the same interval; `Small_CharacterizationBootstrap`
   pins the default-seed interval, 11.0 to 13.5, which a Python reimplementation of the generator
-  computed and which is not in the repository (RW-27 commits it and ends the characterization); the
+  computed and which is not in the repository (B-27 commits it and ends the characterization); the
   interval holds the median and excludes the outlier; one sample gives a point.
 - `test_steady_state.cpp`: a warm-up of two batches is cut at 10; a steady series is kept whole;
   fewer than two batches give 0; a trailing partial batch is ignored.

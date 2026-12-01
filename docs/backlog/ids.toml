@@ -1,7 +1,2 @@
-[work]
-next = 37
+next = 38
 closed = "1-2,4-5,23-25,29-36"
-
-[issue]
-next = 2
-closed = ""

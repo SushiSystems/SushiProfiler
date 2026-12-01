@@ -12,8 +12,7 @@
 # SP_QUARANTINED_TESTS keeps its size, gains the quarantined label and runs apart.
 # `sp test --label <size>` runs one label.
 
-# Suite.Case names of the intermittent tests, each with its known issue
-# in docs/backlog/.
+# Suite.Case names of the intermittent tests, each with its backlog entry.
 set(SP_QUARANTINED_TESTS "")
 
 if(NOT SP_BUILD_TESTS)

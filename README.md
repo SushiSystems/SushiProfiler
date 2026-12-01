@@ -39,8 +39,7 @@ through `sp`.
 Design phases P1 and P2 are built: the capture layer, the session that turns a window of periods
 into a run record, the analyses, comparison and checks over a record, the Chrome trace, and the
 record tool behind `sp record`. No library of the stack records through it yet; SushiRuntime's
-device source is phase P3. The open work is in
-[`docs/backlog/README.md`](docs/backlog/README.md).
+device source is phase P3. `sushiprofiler backlog list` prints the open work.
 
 ## Documentation
 

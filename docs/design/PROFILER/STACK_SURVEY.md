@@ -50,5 +50,5 @@ A C++17 multi-object tracker called once per frame, with a C ABI, a Python bindi
 inference loop and a benchmark runner; it depends on SushiLog alone. The one C++ timing sums
 `steady_clock` microseconds around `update` and prints a mean (`mot_runner.cpp:67-71`); the Python
 loop times with `time.time()`; recorded results carry no date, commit or machine. Its backlog
-items RW-11 and RW-12 cannot close without a per-frame cost to compare. Per-frame counts (objects
+items B-11 and B-12 cannot close without a per-frame cost to compare. Per-frame counts (objects
 in and out, matches per stage) are measured nowhere.
