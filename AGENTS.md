@@ -1,5 +1,8 @@
 # Agent instructions
 
+Standard: sushiskills
+Company layer: sushisystems
+
 This repository holds SushiProfiler, the profiler of the Sushi libraries. It follows the Sushi
 Systems skills: load `sushiskills` before working here; it names the skill each task needs.
 
