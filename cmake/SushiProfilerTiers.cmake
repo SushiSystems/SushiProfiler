@@ -3,7 +3,8 @@
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
 
-# The module order of the repository, stated once. tools/settings.py holds the checkers' copy.
+# The module order of the repository, stated once. tools/settings.py holds the checkers' copy, and
+# tools/tests/test_layering_table.py fails when the two tier orders differ.
 
 # Lowest tier first.
 set(SUSHIPROFILER_TIER_ORDER

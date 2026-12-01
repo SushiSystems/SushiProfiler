@@ -4,7 +4,9 @@
 # Licensed under the Apache License 2.0. See LICENSE.
 """Holds the settings of one repository that the shared checkers read.
 
-The shared tools sync writes this file only when a repository has none, and never overwrites it.
+The settings run of the sushisystems-tooling skill adds a Sushi constant the file lacks and leaves
+the others as they are. tools/tests/test_layering_table.py holds K_TIER_ORDER to the tier order of
+cmake/SushiProfilerTiers.cmake.
 """
 
 from __future__ import annotations
