@@ -93,8 +93,9 @@ sp clean --sanitize thread --yes      # remove the trees of one sanitizer
 
 ## sp check
 
-Runs nine of the shared checkers under `tools/`. `python -I sushicore.tools.check_all .` runs all twelve,
-with the backlog and design checkers, then the tests.
+Runs `python -m sushicore.tools check .` from the checkout root: every shared checker, the
+repository's own checkers under `tools/` and the checker tests. `--report` and `--rule` run each
+shared checker through its module instead, since the package command takes neither option.
 
 ```bash
 sp check

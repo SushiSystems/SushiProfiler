@@ -205,7 +205,7 @@ def check(
     report: bool = typer.Option(False, "--report", "-r", help="Report counts without failing."),
     rule: Optional[str] = typer.Option(None, "--rule", help="Run only this rule."),
 ) -> None:
-    """Run the shared checkers under tools/."""
+    """Run every checker and the checker tests through `python -m sushicore.tools check`."""
     raise typer.Exit(project_service.check(report=report, rule=rule, workspace=ctx.obj))
 
 

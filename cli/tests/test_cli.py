@@ -138,12 +138,11 @@ def test_test_refuses_zero_jobs(project):
 
 
 def test_check_passes_report_and_rule(project):
-    checker = project.root / "tools" / "logs" / "check_logging.py"
-    checker.parent.mkdir(parents=True)
-    checker.write_text("import sys\nif sys.argv[1:] == ['--list-rules']:\n    print('rule_a')\n",
-                       encoding="utf-8")
+    workspace = dataclasses.replace(
+        project.workspace, checkers=lambda: ("sushicore.tools.logs.check_logging",),
+        list_rules=lambda module: frozenset({"rule_a"}))
 
-    result = _invoke(project, "check", "--report", "--rule", "rule_a")
+    result = _RUNNER.invoke(cli.app, ["check", "--report", "--rule", "rule_a"], obj=workspace)
 
     assert result.exit_code == 0
     (command,) = project.commands
@@ -158,10 +157,14 @@ def test_docs_bundle_asks_for_a_release(project):
 
 
 def test_a_failing_service_becomes_the_exit_code(project):
-    result = _invoke(project, "check", "--rule", "rule_none")
+    workspace = dataclasses.replace(
+        project.workspace, checkers=lambda: ("sushicore.tools.logs.check_logging",),
+        list_rules=lambda module: frozenset())
+
+    result = _RUNNER.invoke(cli.app, ["check", "--rule", "rule_none"], obj=workspace)
 
     assert result.exit_code == 1
-    assert project.console.texts("error") == ["no checker under tools/ has the rule rule_none"]
+    assert project.console.texts("error") == ["no shared checker has the rule rule_none"]
 
 
 def test_record_show_passes_analyses_top_group_and_baseline(project):

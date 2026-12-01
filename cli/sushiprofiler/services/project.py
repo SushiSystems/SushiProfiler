@@ -6,7 +6,7 @@
 
 Holds the build policy: the build tree of each sanitizer and build type, the memory gate every
 configure installs, the test sizes and their CTest labels, the benchmark programs and sp_record,
-the install the package test builds against, and the checkers. cmake and ctest run through
+the install the package test builds against, and the check command. cmake and ctest run through
 ``sushicore.cmake_driver.CMakeDriver`` under the environment ``sushiprofiler.env`` assembles.
 """
 
@@ -15,7 +15,7 @@ from __future__ import annotations
 import enum
 import subprocess
 import sys
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
@@ -75,17 +75,8 @@ K_BENCHMARK_PREFIX = "sp_bench_"
 K_APPLICATION_FOLDER = "applications"
 K_RECORD_PROGRAM = "sp_record"
 
-K_CHECKERS = (
-    Path("tools", "documentation", "check_source_comments.py"),
-    Path("tools", "documentation", "check_docs_layout.py"),
-    Path("tools", "documentation", "check_changelog.py"),
-    Path("tools", "documentation", "check_docs_truth.py"),
-    Path("tools", "layering", "check_layering.py"),
-    Path("tools", "testing", "check_test_mirror.py"),
-    Path("tools", "testing", "check_test_sizes.py"),
-    Path("tools", "testing", "check_probes.py"),
-    Path("tools", "logs", "check_logging.py"),
-)
+#: The arguments after the interpreter that run SushiCore's check command.
+K_CHECK_ALL = ("-m", "sushicore.tools", "check")
 
 
 class ServiceConsole(ConsoleLike, Protocol):
@@ -109,6 +100,9 @@ class Workspace:
         runner: What starts cmake, ctest, the checkers and the programs.
         environment: The environment the started commands run under; ``None`` assembles it per
             tree through ``sushiprofiler.env.load_build_env``.
+        checkers: Returns the modules of the shared checkers `sp check --report` and `--rule` run
+            one by one; none reads the list ``sushicore.tools.check_all`` runs.
+        list_rules: Returns the rules a checker module lists; none starts it with --list-rules.
     """
 
     root: Path
@@ -116,11 +110,21 @@ class Workspace:
     console: ServiceConsole
     runner: CommandRunner
     environment: Mapping[str, str] | None = None
+    checkers: Callable[[], Sequence[str]] | None = None
+    list_rules: Callable[[str], frozenset[str]] | None = None
 
     @cached_property
     def driver(self) -> CMakeDriver:
         """Returns the cmake and ctest driver over this workspace's console and runner."""
         return CMakeDriver(self.console, self.runner)
+
+    def shared_checkers(self) -> Sequence[str]:
+        """Returns the module of each shared checker, in the order SushiCore's check runs them."""
+        return (self.checkers or package_checkers)()
+
+    def rules_of(self, module: str) -> frozenset[str]:
+        """Returns the rule names the checker *module* lists."""
+        return (self.list_rules or rules_of)(module)
 
     def build_env(self, tree: Path) -> dict[str, str]:
         """Returns the environment cmake, ctest and the programs run under for *tree*."""
@@ -488,30 +492,45 @@ def run(target: str | None = None, pick: bool = False, list_all: bool = False,
 
 def check(report: bool = False, rule: str | None = None,
           workspace: Workspace | None = None) -> int:
-    """Runs the shared checkers under tools/.
+    """Runs `python -m sushicore.tools check` over the checkout, the gate every commit passes.
+
+    With *report* or *rule* the shared checkers run one by one through their modules instead,
+    since SushiCore's check command takes neither option.
 
     Args:
-        report: Makes each checker print counts per rule and exit zero.
-        rule: The one rule to run; only the checkers whose --list-rules names it run.
+        report: Makes each shared checker print counts per rule and exit zero.
+        rule: The one rule to run; only the shared checkers whose --list-rules names it run.
         workspace: The checkout to check; none checks the one `sp` runs in.
 
     Returns:
-        The highest exit code among the checkers that ran, or 1 when no checker has *rule*.
+        The check command's exit code, the highest exit code among the checkers that ran, or 1
+        when no shared checker has *rule*.
     """
     space = workspace or current_workspace()
     root = space.root
-    checkers = [checker for checker in K_CHECKERS
-                if rule is None or rule in rules_of(root / checker)]
-    if not checkers:
-        space.console.error(f"no checker under tools/ has the rule {rule}")
+    if not report and rule is None:
+        return space.runner.run([sys.executable, *K_CHECK_ALL, str(root)], root)
+    modules = [module for module in space.shared_checkers()
+               if rule is None or rule in space.rules_of(module)]
+    if not modules:
+        space.console.error(f"no shared checker has the rule {rule}")
         return 1
     arguments = (["--report"] if report else []) + (["--rule", rule] if rule else [])
-    return max(space.runner.run([sys.executable, str(root / checker), str(root), *arguments], root)
-               for checker in checkers)
+    return max(space.runner.run([sys.executable, "-m", module, str(root), *arguments], root)
+               for module in modules)
 
 
-def rules_of(checker: Path) -> frozenset[str]:
-    """Returns the rule names the checker at *checker* prints for --list-rules."""
-    listed = subprocess.run([sys.executable, str(checker), "--list-rules"],
+def package_checkers() -> tuple[str, ...]:
+    """Returns the module of each checker ``sushicore.tools.check_all`` runs.
+
+    The import reads the checkout's tools/settings.py, so it waits until a command needs it.
+    """
+    from sushicore.tools.check_all import K_CHECKERS, module_of
+    return tuple(module_of(name) for name in K_CHECKERS)
+
+
+def rules_of(module: str) -> frozenset[str]:
+    """Returns the rule names the checker *module* prints for --list-rules."""
+    listed = subprocess.run([sys.executable, "-m", module, "--list-rules"],
                             capture_output=True, text=True, check=False)
     return frozenset(listed.stdout.split()) if listed.returncode == 0 else frozenset()

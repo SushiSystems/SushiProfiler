@@ -10,6 +10,7 @@ Every test runs against the `project` fixture, which records argv and starts no 
 from __future__ import annotations
 
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -20,7 +21,7 @@ from sushicore.errors import ConfigError
 from sushiprofiler.services import project as project_service
 from sushicore.testing import TestLabel
 from sushicore.testing.session import K_UNJUDGED_TEXT
-from sushiprofiler.services.project import BuildType, Sanitizer
+from sushiprofiler.services.project import BuildType, Sanitizer, Workspace
 
 pytestmark = pytest.mark.medium
 
@@ -321,46 +322,56 @@ def test_test_with_package_installs_then_builds_and_runs_the_consumer(project):
     assert any(part.startswith("-DCMAKE_CXX_COMPILER_LAUNCHER=") for part in configure)
 
 
-def test_check_runs_every_checker_with_the_root(project):
+def test_check_runs_the_package_check_command_over_the_checkout(project):
     assert project_service.check(workspace=project.workspace) == 0
 
-    assert len(project.commands) == len(project_service.K_CHECKERS)
-    assert all(command[0] == sys.executable and command[2] == str(project.root)
-               for command in project.commands)
+    assert project.commands == [
+        [sys.executable, "-m", "sushicore.tools", "check", str(project.root)]]
 
 
-def _plant_checker(project, checker: Path, rules: str) -> None:
-    """Writes a checker under the scratch checkout that lists *rules* for --list-rules."""
-    path = project.root / checker
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        "import sys\n"
-        "if sys.argv[1:] == ['--list-rules']:\n"
-        f"    print({rules!r})\n",
-        encoding="utf-8")
+K_MODULES = (
+    "sushicore.tools.documentation.check_docs_layout",
+    "sushicore.tools.logs.check_logging",
+)
+
+
+def _with_checkers(project, tables: dict[str, frozenset[str]]) -> Workspace:
+    """Returns the workspace with two shared checkers, each listing the rules *tables* gives it."""
+    return replace(project.workspace, checkers=lambda: K_MODULES,
+                   list_rules=lambda module: tables.get(module, frozenset()))
+
+
+def test_check_report_runs_each_shared_checker_module_with_report(project):
+    space = _with_checkers(project, {})
+
+    assert project_service.check(report=True, workspace=space) == 0
+
+    assert project.commands == [
+        [sys.executable, "-m", module, str(project.root), "--report"] for module in K_MODULES]
 
 
 def test_check_with_a_rule_runs_only_the_checkers_that_list_it(project):
-    for checker in project_service.K_CHECKERS:
-        _plant_checker(project, checker, "rule_other")
-    _plant_checker(project, Path("tools", "logs", "check_logging.py"), "rule_x")
+    space = _with_checkers(project, {"sushicore.tools.logs.check_logging": frozenset({"rule_x"})})
 
-    assert project_service.check(rule="rule_x", workspace=project.workspace) == 0
+    assert project_service.check(rule="rule_x", workspace=space) == 0
 
-    (command,) = project.commands
-    assert command[1].endswith("check_logging.py") and command[-2:] == ["--rule", "rule_x"]
+    assert project.commands == [
+        [sys.executable, "-m", "sushicore.tools.logs.check_logging", str(project.root),
+         "--rule", "rule_x"]]
 
 
 def test_check_with_an_unknown_rule_fails_and_says_so(project):
-    assert project_service.check(rule="rule_none", workspace=project.workspace) == 1
+    space = _with_checkers(project, {})
 
-    assert project.console.texts("error") == ["no checker under tools/ has the rule rule_none"]
+    assert project_service.check(rule="rule_none", workspace=space) == 1
+
+    assert project.console.texts("error") == ["no shared checker has the rule rule_none"]
 
 
-def test_rules_of_reads_the_list_rules_flag(tmp_path):
-    checker = tmp_path / "check_fake.py"
-    checker.write_text(
+def test_rules_of_reads_the_list_rules_flag_of_a_module(tmp_path, monkeypatch):
+    (tmp_path / "check_fake.py").write_text(
         "import sys\nif sys.argv[1:] == ['--list-rules']:\n    print('rule_a\\nrule_b')\n",
         encoding="utf-8")
+    monkeypatch.setenv("PYTHONPATH", str(tmp_path))
 
-    assert project_service.rules_of(checker) == frozenset({"rule_a", "rule_b"})
+    assert project_service.rules_of("check_fake") == frozenset({"rule_a", "rule_b"})
