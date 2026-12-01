@@ -39,7 +39,7 @@
 #include <vector>
 
 #include "analysis_record.hpp"
-#include "support/tolerance.hpp"
+#include "tolerance.hpp"
 
 using SushiProfiler::PeriodRecord;
 using SushiProfiler::RunRecord;

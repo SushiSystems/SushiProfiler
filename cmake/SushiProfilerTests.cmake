@@ -21,6 +21,9 @@ if(NOT SP_BUILD_TESTS)
     return()
 endif()
 
+# sushi_test_support() of the sushicore package, on CMAKE_MODULE_PATH when the CLI configures.
+include(SushiTestSupport)
+
 enable_testing()
 
 # The pinned release is built with the tests, so it shares their configuration and runtime.
@@ -162,9 +165,9 @@ endfunction()
 # sushiprofiler_add_module_tests(MODULE <module> SOURCES <file>... [BENCHMARKS <file>...])
 #
 # Called from tests/<tier>/<module>/CMakeLists.txt, with paths relative to that folder. Builds
-# sp_<module>_tests against SushiProfiler::SushiProfiler with tests/ on its include path, so a test
-# reaches tests/support/ as "support/<name>.hpp", copies the DLL beside it, refuses a suite with
-# no size prefix, and registers the cases of every size in shards. With SP_BUILD_BENCHMARKS on, each
+# sp_<module>_tests against SushiProfiler::SushiProfiler with its own folder and the sushicore
+# package's test support headers on its include path, so a test reaches the package's tolerance helper as
+# "tolerance.hpp", copies the DLL beside it, refuses a suite with no size prefix, and registers the cases of every size in shards. With SP_BUILD_BENCHMARKS on, each
 # BENCHMARKS file becomes a benchmark program.
 function(sushiprofiler_add_module_tests)
     cmake_parse_arguments(ARG "" "MODULE" "SOURCES;BENCHMARKS" ${ARGN})
@@ -179,8 +182,8 @@ function(sushiprofiler_add_module_tests)
 
     add_executable(${program} ${sources})
     target_link_libraries(${program} PRIVATE SushiProfiler::SushiProfiler GTest::gtest_main)
-    target_include_directories(${program} PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}" "${PROJECT_SOURCE_DIR}/tests")
+    target_include_directories(${program} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+    sushi_test_support(${program})
     sushiprofiler_apply_build_policy(${program})
     sushiprofiler_copy_runtime_files(${program})
 

@@ -5,9 +5,9 @@ The tests mirror `modules/`: the test of
 `tests/<tier>/<module>/test_<name>.cpp`. Each module's tests build one program,
 `sp_<module>_tests`, through `sushiprofiler_add_module_tests` in `cmake/SushiProfilerTests.cmake`.
 
-`tests/support/` holds what the tests of several modules share, reached as
-`#include "support/<name>.hpp"`. `tolerance.hpp` is the copy of SushiSkills's
-`tools/testing/support/tolerance.hpp`: every comparison with a tolerance derives its bound there.
+Every comparison with a tolerance derives its bound from `tolerance.hpp`, the helper the sushicore
+package ships; `sushi_test_support` puts it on each test program's include path, so a test writes
+`#include "tolerance.hpp"`.
 
 ## Sizes
 
@@ -36,8 +36,8 @@ program's sources, so a parametrised suite counts once and N is a floor. A shard
 size's timeout times the cases it holds.
 
 Each shard writes its cases to `test_results/gtest/<shard>.xml` in the build tree.
-`python -m sushicore.tools.testing.test_budget --cases <folder>` reads those files, so the per-case limits apply to
-a case in a shard. `GTEST_SHUFFLE` and `GTEST_RANDOM_SEED` of the calling environment reach every
+The budget reader of the sushicore package, which `sp test` calls, reads those files, so the
+per-case limits apply to a case in a shard. `GTEST_SHUFFLE` and `GTEST_RANDOM_SEED` of the calling environment reach every
 shard.
 
 `sp test --label small` runs one size; `sp test --package` also builds `tests/package/`, an

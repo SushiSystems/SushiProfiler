@@ -35,7 +35,7 @@
 #include <cmath>
 #include <cstddef>
 
-#include "support/tolerance.hpp"
+#include "tolerance.hpp"
 
 using SushiProfiler::Row;
 using SushiProfiler::SampleSummary;

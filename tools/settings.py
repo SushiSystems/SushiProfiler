@@ -46,7 +46,7 @@ K_TRAILER_SINCE = "b0ddead7d5d17b6aca1d6862dd11973ef498e2b3"
 K_DOCS_FOLLOW_SINCE = "b0ddead7d5d17b6aca1d6862dd11973ef498e2b3"
 
 
-# The time limits of the testing skill, read by tools/testing/test_budget.py.
+# The time limits of the testing skill, read by the budget reader of the sushicore package.
 K_TEST_TIMES: dict[str, float] = {
     "small_test_s": 0.1,
     "medium_test_s": 5,

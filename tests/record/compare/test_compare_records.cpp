@@ -36,7 +36,7 @@
 
 #include <initializer_list>
 
-#include "support/tolerance.hpp"
+#include "tolerance.hpp"
 
 using SushiProfiler::Cell;
 using SushiProfiler::Comparison;
