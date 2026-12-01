@@ -7,7 +7,7 @@
 # tests/<tier>/<module>/, the mirror of its folder under modules/, and build one program there.
 #
 # A test's size is its GoogleTest suite-name prefix: Small_*, Medium_* and Large_*, registered
-# with the label small, medium or large and a timeout of 60, 300 or 900 seconds per case. The cases
+# with the label small, medium or large and a timeout of 1, 10 or 120 seconds per case. The cases
 # of a program run in shards per size, <program>.<size>_shard_<i>of<N>. A test named in
 # SP_QUARANTINED_TESTS keeps its size, gains the quarantined label and runs apart.
 # `sp test --label <size>` runs one label.
@@ -130,11 +130,11 @@ function(sushiprofiler_register_size_shards program module size_group)
 endfunction()
 
 # Registers the tests of <program> in shards, one block per size: Small_, Medium_ and Large_ with
-# the label small, medium or large and a timeout per case of 60, 300 or 900 seconds. The cases are
+# the label small, medium or large and a timeout per case of 1, 10 or 120 seconds. The cases are
 # counted in the source files that follow the module name, given by absolute path. This is the one
 # function that registers shards.
 function(sushiprofiler_register_sized_tests program module)
-    set(groups "Small_|small|60" "Medium_|medium|300" "Large_|large|900")
+    set(groups "Small_|small|1" "Medium_|medium|10" "Large_|large|120")
     foreach(group IN LISTS groups)
         sushiprofiler_register_size_shards(${program} ${module} "${group}" ${ARGN})
     endforeach()

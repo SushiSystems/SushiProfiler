@@ -15,9 +15,9 @@ A test's size is the prefix of its GoogleTest suite. A suite without one is neve
 
 | Size | The test may use | Timeout |
 | --- | --- | --- |
-| `Small_` | One process and one thread, no sleep, no file outside the build tree | 60 s |
-| `Medium_` | Threads, files in a temporary folder | 300 s |
-| `Large_` | Real hardware, or a run longer than medium allows | 900 s |
+| `Small_` | One process and one thread, no sleep, no file outside the build tree | 1 s |
+| `Medium_` | Threads, files in a temporary folder | 10 s |
+| `Large_` | Real hardware, or a run longer than medium allows | 120 s |
 
 The timeout is per case. A case named in `SP_QUARANTINED_TESTS` runs in a test of its own with the
 label `quarantined` beside its size.
