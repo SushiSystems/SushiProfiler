@@ -1,5 +1,5 @@
 # test_package_contract.py
-# SushiProfiler - https://github.com/sushisystems/sushiprofiler
+# SushiProfiler - https://github.com/SushiSystems/SushiProfiler
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
 """Tests the contract a consumer's package build runs `sp` under.

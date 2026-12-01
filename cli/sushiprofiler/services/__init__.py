@@ -1,5 +1,5 @@
 # __init__.py
-# SushiProfiler - https://github.com/sushisystems/sushiprofiler
+# SushiProfiler - https://github.com/SushiSystems/SushiProfiler
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
 """Holds the services the `sp` commands delegate to."""

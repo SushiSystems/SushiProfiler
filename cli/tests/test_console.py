@@ -1,5 +1,5 @@
 # test_console.py
-# SushiProfiler - https://github.com/sushisystems/sushiprofiler
+# SushiProfiler - https://github.com/SushiSystems/SushiProfiler
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
 """Tests that the console reads nothing until a printer is used, that sushiprofiler wires a lazy one, and that help needs no checkout."""

@@ -3,7 +3,7 @@
 /**************************************************************************/
 /*                          This file is part of:                         */
 /*                              SushiProfiler                             */
-/*              https://github.com/sushisystems/sushiprofiler             */
+/*              https://github.com/SushiSystems/SushiProfiler             */
 /*                         https://sushisystems.io                        */
 /**************************************************************************/
 /* Copyright (c) 2026-present Mustafa Garip & Sushi Systems               */
