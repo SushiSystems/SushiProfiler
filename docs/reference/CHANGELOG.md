@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-10 — tools: Removed the pre-commit hook; the checkers run through `python -m sushicore.tools check .` and CI, and the commit-msg hook stays (`tools/hooks/`).
 - 2026-12-10 — docs: Rewrote the letter-coded design phases (P1, P2b, P2c, P3, P9) to the integer phases of PROFILER in status lines, work-folder plans and B-3 (`docs/design/PROFILER/README.md`).
 - 2026-12-10 — tooling: Dropped the `Backlog:` commit line, set the tooling minimum to sushicore 0.23.0 and gave PROFILER six sections (`tools/settings.py`).
 - 2026-12-06 — layering: Moved the six in-memory stand-ins of a test out of the umbrella into the testing umbrella (`modules/tools/umbrella/include/SushiProfiler/SushiProfilerTesting.hpp`).
