@@ -2,7 +2,7 @@
 
 **Status:** Open — written 2026-10-26; decided by the orchestrator on the owner's delegation, nothing built.
 
-**Implements:** PROFILER#P2c
+**Implements:** PROFILER 4
 
 SushiEngine's editor shows a profiler window that redraws every frame from the newest closed
 period, keeps a 300-frame history, and starts and stops captures inside one long session. v0.2.0

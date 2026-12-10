@@ -28,7 +28,7 @@ a source and an analysis use them and never write the word again.
 - `sushiruntime.device`: a source that converts each run's `node_events` through `ClockPairing`
   into spans, with `node`, `invocation`, `operation` and the widths as attributes, and reports the
   run's execution layer for the period.
-- `NodeEventRecord` carries no operation id today. P3 adds to `RunReport` a node table, one row
+- `NodeEventRecord` carries no operation id today. Phase 5 adds to `RunReport` a node table, one row
   per registered node with its name and `OperationID`, indexed by `node_index`. The change only
   adds a field; no existing member moves.
 - SushiProfiler is an optional dependency of each library: an option (`SR_ENABLE_PROFILER`, and

@@ -2,12 +2,12 @@
 
 **Status:** Open — written 2026-10-26; decided by the orchestrator on the owner's delegation, nothing built yet.
 
-**Implements:** PROFILER#P2b
+**Implements:** PROFILER 3
 
 The three wave-1 analyses (SushiRuntime, SushiDSP and SushiTrack, each in its own
 `docs/agent/2026_10_26_PROFILER_AND_LOG_ADOPTION/SPEC.md`) found that v0.1.0 cannot serve a library
 that is itself a shared library, nor a source whose data arrives after `begin()`. This release
-closes the gaps that block SushiRuntime's device source, which every later phase (P3 to P6) and
+closes the gaps that block SushiRuntime's device source, which every later phase (phases 5 to 8) and
 SushiAI's inference profile wait on. The other gaps they found go to `docs/backlog/README.md`.
 
 ## Decisions

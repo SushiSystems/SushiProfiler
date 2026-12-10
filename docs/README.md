@@ -1,7 +1,7 @@
 # SushiProfiler manual
 
-SushiProfiler is a profiler for the Sushi libraries and any other C++17 program. Design phases P1
-and P2 are built: the capture layer, the session, the run record, its analyses, comparison and
+SushiProfiler is a profiler for the Sushi libraries and any other C++17 program. Design phases 1
+and 2 are built: the capture layer, the session, the run record, its analyses, comparison and
 checks, and the record tool behind `sp record`.
 
 ## Getting started
