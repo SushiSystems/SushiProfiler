@@ -28,7 +28,7 @@ K_FOLDER_CEILING = 60
 K_CLOSED_GRACE_DAYS = 0
 K_ARCHIVE_UNTRACKED = True
 K_TOOLING_PACKAGE = 'sushicore'
-K_TOOLING_MINIMUM_VERSION = '0.21.1'
+K_TOOLING_MINIMUM_VERSION = '0.23.0'
 K_TOOLING_SIBLING_SOURCE = 'sushicore/source'
 K_LICENSE_HOLDER = 'Mustafa Garip & Sushi Systems'
 K_LICENSE_COMPANY = 'Sushi Systems'
@@ -44,8 +44,18 @@ K_MODULE_MANIFEST = 'sushi-module.toml'
 K_MODULE_DEPENDENCY_FILE = 'cli/sushistack.deps.toml'
 K_MODULE_HEADINGS = ('## Standalone', '## With SushiHub')
 K_MODULE_WORKSPACE_READ = '\\bhub (?:install|add|link|doctor|status|pin)\\b|SUSHISTACK_HOME|\\.sushistack\\b|workspace\\.toml'
-K_TRAILER_SINCE = "b0ddead7d5d17b6aca1d6862dd11973ef498e2b3"
 K_DOCS_FOLLOW_SINCE = "b0ddead7d5d17b6aca1d6862dd11973ef498e2b3"
+
+# The umbrella-header rule, read by check_umbrella: the umbrella and the files that may include it.
+K_UMBRELLA_HEADERS: tuple[str, ...] = (
+    "modules/tools/umbrella/include/SushiProfiler/SushiProfiler.hpp",
+    "modules/tools/umbrella/include/SushiProfiler/SushiProfilerTesting.hpp",
+)
+K_UMBRELLA_INCLUDE_NAMES: tuple[str, ...] = ("SushiProfiler/SushiProfiler.hpp", "SushiProfiler/SushiProfilerTesting.hpp")
+K_UMBRELLA_USERS: tuple[str, ...] = ("tests/**/umbrella/compile_*.cpp", "tests/package/**")
+K_UMBRELLA_SCANNED: tuple[str, ...] = ("modules/**/*.hpp", "modules/**/*.cpp", "tests/**/*.cpp", "tests/**/*.hpp")
+K_UMBRELLA_PUBLIC: tuple[str, ...] = ("modules/*/*/include/**/*.hpp",)
+K_UMBRELLA_EXCLUDED: tuple[str, ...] = ()
 
 
 # The time limits of the testing skill, read by the budget reader of the sushicore package.

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 2026-12-10 — docs: Rewrote the letter-coded design phases (P1, P2b, P2c, P3, P9) to the integer phases of PROFILER in status lines, work-folder plans and B-3 (`docs/design/PROFILER/README.md`).
+- 2026-12-10 — tooling: Dropped the `Backlog:` commit line, set the tooling minimum to sushicore 0.23.0 and gave PROFILER six sections (`tools/settings.py`).
+- 2026-12-06 — layering: Moved the six in-memory stand-ins of a test out of the umbrella into the testing umbrella (`modules/tools/umbrella/include/SushiProfiler/SushiProfilerTesting.hpp`).
+- 2026-12-06 — layering: Checked the umbrella-header rule with `check_umbrella`, whose settings are in `tools/settings.py`.
 - 2026-12-02 — build: Asked the installed sushicore package for its cmake folder when the configure did not pass it, so a configure from a preset finds the test support module without the CLI (`cmake/SushiProfilerTests.cmake`).
 - 2026-12-02 — cli: Made sp check run the package check command, and its report and rule options the shared checker modules, in place of checker files that no longer exist (`project.py`, `cli.py`, `test_project.py`).
 - 2026-12-01 — cli: Required SushiCore 0.21.1, whose backlog keeps every entry in one table of B-<n> IDs (`cli/pyproject.toml`).

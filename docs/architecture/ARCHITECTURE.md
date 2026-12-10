@@ -36,7 +36,8 @@ the rule.
 - The checker. `sushicore.tools.layering.check_layering` reads the same order and fails an upward
   include, an include of another module's `source/`, and an include the module did not declare.
 
-The module `umbrella` sits in the top tier and includes every public header of the library. Every
+The module `umbrella` sits in the top tier. Its `SushiProfiler.hpp` includes every public header of
+the library except the in-memory test stand-ins, which its `SushiProfilerTesting.hpp` includes. Every
 other module is in a lower tier, except `record_tool`, which it reaches through the same-tier edge
 `umbrella record_tool`.
 

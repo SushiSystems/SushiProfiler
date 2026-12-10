@@ -8,4 +8,5 @@
 sushiprofiler_add_module_tests(
     MODULE umbrella
     SOURCES
-        compile_SushiProfiler.cpp)
+        compile_SushiProfiler.cpp
+        compile_SushiProfilerTesting.cpp)
