@@ -59,6 +59,9 @@ enable_testing()
 
 # The pinned release is built with the tests, so it shares their configuration and runtime.
 if(NOT TARGET GTest::gtest)
+    find_package(GTest CONFIG QUIET)
+endif()
+if(NOT TARGET GTest::gtest)
     include(FetchContent)
     FetchContent_Declare(googletest
         URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.tar.gz
@@ -201,7 +204,7 @@ endfunction()
 # "tolerance.hpp", copies the DLL beside it, refuses a suite with no size prefix, and registers the cases of every size in shards. With SP_BUILD_BENCHMARKS on, each
 # BENCHMARKS file becomes a benchmark program.
 function(sushiprofiler_add_module_tests)
-    cmake_parse_arguments(ARG "" "MODULE" "SOURCES;BENCHMARKS" ${ARGN})
+    cmake_parse_arguments(ARG "" "MODULE" "SOURCES;BENCHMARKS;UNITY_SKIP" ${ARGN})
     if("${ARG_MODULE}" STREQUAL "" OR NOT ARG_SOURCES)
         message(FATAL_ERROR "sushiprofiler_add_module_tests(): MODULE and SOURCES are required.")
     endif()
@@ -210,6 +213,10 @@ function(sushiprofiler_add_module_tests)
     foreach(source IN LISTS ARG_SOURCES)
         list(APPEND sources "${CMAKE_CURRENT_SOURCE_DIR}/${source}")
     endforeach()
+    set(unity_skip "")
+    foreach(source IN LISTS ARG_UNITY_SKIP)
+        list(APPEND unity_skip "${CMAKE_CURRENT_SOURCE_DIR}/${source}")
+    endforeach()
 
     add_executable(${program} ${sources})
     target_link_libraries(${program} PRIVATE SushiProfiler::SushiProfiler GTest::gtest_main)
@@ -217,6 +224,17 @@ function(sushiprofiler_add_module_tests)
     sushi_test_support(${program})
     sushiprofiler_apply_build_policy(${program})
     sushiprofiler_copy_runtime_files(${program})
+    if(NOT TARGET sushiprofiler_test_pch)
+        sushi_precompile_headers_donor(sushiprofiler_test_pch
+            EXTRA <gtest/gtest.h>
+            LINK $<COMPILE_ONLY:SushiProfiler::SushiProfiler> GTest::gtest_main)
+        sushiprofiler_apply_build_policy(sushiprofiler_test_pch)
+    endif()
+    list(LENGTH sources source_count)
+    if(source_count GREATER_EQUAL 4)
+        sushi_precompile_headers(${program} REUSE_FROM sushiprofiler_test_pch)
+        sushi_unity_tests(${program} SKIP ${unity_skip})
+    endif()
 
     # A suite with no size prefix would register no test, so the build refuses it.
     set(stamp "${CMAKE_CURRENT_BINARY_DIR}/${program}_sizes.stamp")

@@ -16,7 +16,11 @@ set(SP_INSTALL_CMAKEDIR "${CMAKE_INSTALL_LIBDIR}/cmake/SushiProfiler"
 function(sushiprofiler_install_package)
     get_property(include_roots GLOBAL PROPERTY SUSHIPROFILER_INCLUDE_ROOTS)
 
-    install(TARGETS sushiprofiler sushiprofiler_static
+    set(install_targets sushiprofiler)
+    if(TARGET sushiprofiler_static)
+        list(APPEND install_targets sushiprofiler_static)
+    endif()
+    install(TARGETS ${install_targets}
         EXPORT SushiProfilerTargets
         LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
         ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"

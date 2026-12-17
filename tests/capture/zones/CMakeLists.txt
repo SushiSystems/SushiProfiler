@@ -13,5 +13,8 @@ sushiprofiler_add_module_tests(
         test_named_records.cpp
         test_records.cpp
         test_zone.cpp
+    UNITY_SKIP
+        allocation_counter.cpp
+        test_zone.cpp
     BENCHMARKS
         benchmark_zones.cpp)

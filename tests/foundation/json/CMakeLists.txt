@@ -9,4 +9,6 @@ sushiprofiler_add_module_tests(
         test_json_field_reader.cpp
         test_json_reader.cpp
         test_json_value.cpp
-        test_json_writer.cpp)
+        test_json_writer.cpp
+    UNITY_SKIP
+        test_json_reader.cpp)

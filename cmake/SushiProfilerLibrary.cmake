@@ -45,12 +45,16 @@ function(sushiprofiler_compose_library)
 
     sushiprofiler_add_library_target(sushiprofiler SHARED SushiProfiler)
     target_compile_definitions(sushiprofiler PRIVATE SUSHIPROFILER_EXPORTS)
+    sushi_precompile_headers(sushiprofiler)
     set_target_properties(sushiprofiler PROPERTIES
         VERSION ${PROJECT_VERSION}
         SOVERSION ${soversion}
         OUTPUT_NAME sushiprofiler)
 
-    sushiprofiler_add_library_target(sushiprofiler_static STATIC SushiProfilerStatic)
-    target_compile_definitions(sushiprofiler_static PUBLIC SUSHIPROFILER_STATIC)
-    set_target_properties(sushiprofiler_static PROPERTIES OUTPUT_NAME sushiprofiler_static)
+    if(SP_BUILD_STATIC)
+        sushiprofiler_add_library_target(sushiprofiler_static STATIC SushiProfilerStatic)
+        target_compile_definitions(sushiprofiler_static PUBLIC SUSHIPROFILER_STATIC)
+        sushi_precompile_headers(sushiprofiler_static)
+        set_target_properties(sushiprofiler_static PROPERTIES OUTPUT_NAME sushiprofiler_static)
+    endif()
 endfunction()

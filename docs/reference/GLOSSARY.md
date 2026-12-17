@@ -32,3 +32,4 @@ it; the others give the meaning the design intends.
 | Stream writer | A writer given each period as it closes, such as the Chrome trace; `SushiProfiler/stream_writers/stream_writer.hpp` |
 | Record writer | A writer given the finished record and its analyses, such as the terminal summary; `SushiProfiler/record_writers/record_writer.hpp` |
 | Registry | The factories of sources and writers by name, and the environment contributors; `SushiProfiler/registry/registry.hpp` |
+| Build throughput | SushiBuild policy adoption, single-compile library targets, opt-in header checks, shared PCH and unity test batching. See [the design](../design/BUILD_THROUGHPUT/README.md) |

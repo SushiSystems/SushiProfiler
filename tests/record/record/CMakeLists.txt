@@ -10,4 +10,7 @@ sushiprofiler_add_module_tests(
         test_period_record.cpp
         test_run_record.cpp
         test_sample_series.cpp
+        test_span_table.cpp
+    UNITY_SKIP
+        test_run_record.cpp
         test_span_table.cpp)
