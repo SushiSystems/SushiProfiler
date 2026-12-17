@@ -12,6 +12,7 @@ group and the entry point come from sushicore.
 
 from __future__ import annotations
 
+from importlib.util import find_spec
 from typing import Any, Optional
 
 import typer
@@ -336,6 +337,17 @@ register_design_commands(
     project_root=find_project_root,
     group_cls=_help_group,
 )
+
+if find_spec("sushicore.map") is not None:
+    from sushicore.map import register_map_command
+
+    register_map_command(
+        app,
+        program=K_PROGRAM,
+        panel=K_PANEL,
+        project_root=find_project_root,
+        group_cls=_help_group,
+    )
 
 register_root_options(app, distribution=K_DISTRIBUTION)
 
