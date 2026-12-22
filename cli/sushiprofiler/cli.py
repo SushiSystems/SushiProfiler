@@ -18,6 +18,7 @@ from typing import Any, Optional
 import typer
 from sushicore.backlog import register_backlog_commands
 from sushicore.clean_command import register_clean_command
+from sushicore.command_surface import K_RECORDS_PANEL
 from sushicore.docs_bundle import register_docs_commands
 from sushicore.design import register_design_commands
 from sushicore.entry import run as run_app
@@ -326,14 +327,14 @@ register_docs_commands(
 register_backlog_commands(
     app,
     program=K_PROGRAM,
-    panel=K_PANEL,
+    panel=K_RECORDS_PANEL,
     project_root=find_project_root,
     group_cls=_help_group,
 )
 register_design_commands(
     app,
     program=K_PROGRAM,
-    panel=K_PANEL,
+    panel=K_RECORDS_PANEL,
     project_root=find_project_root,
     group_cls=_help_group,
 )
@@ -344,7 +345,7 @@ if find_spec("sushicore.map") is not None:
     register_map_command(
         app,
         program=K_PROGRAM,
-        panel=K_PANEL,
+        panel=K_RECORDS_PANEL,
         project_root=find_project_root,
         group_cls=_help_group,
     )
