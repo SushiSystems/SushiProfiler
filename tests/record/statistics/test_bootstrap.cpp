@@ -54,7 +54,7 @@ TEST(Small_Bootstrap, TheSameSeedGivesTheSameInterval)
 
 TEST(Small_CharacterizationBootstrap, TheDefaultSeedGivesThePinnedInterval)
 {
-    // The pinned ends come from a Python reimplementation that B-27 commits.
+    // The pinned ends come from a Python reimplementation that is not in the repository.
     const Interval interval = bootstrap_median_interval(K_STEPS);
 
     EXPECT_EQ(interval.low, 11.0);

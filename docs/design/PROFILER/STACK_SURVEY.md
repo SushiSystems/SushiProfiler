@@ -49,6 +49,6 @@ in its design documents). No load meter, dropout count or jitter is measured.
 A C++17 multi-object tracker called once per frame, with a C ABI, a Python binding, a Python
 inference loop and a benchmark runner; it depends on SushiLog alone. The one C++ timing sums
 `steady_clock` microseconds around `update` and prints a mean (`mot_runner.cpp:67-71`); the Python
-loop times with `time.time()`; recorded results carry no date, commit or machine. Its backlog
-items B-11 and B-12 cannot close without a per-frame cost to compare. Per-frame counts (objects
+loop times with `time.time()`; recorded results carry no date, commit or machine. Its benchmark
+claims cannot be judged without a per-frame cost to compare. Per-frame counts (objects
 in and out, matches per stage) are measured nowhere.
