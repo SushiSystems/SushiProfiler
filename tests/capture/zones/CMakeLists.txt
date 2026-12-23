@@ -15,6 +15,7 @@ sushiprofiler_add_module_tests(
         test_zone.cpp
     UNITY_SKIP
         allocation_counter.cpp
+        test_named_macros.cpp
         test_zone.cpp
     BENCHMARKS
         benchmark_zones.cpp)
