@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Protocol
 
 from sushicore import build_admission, build_report, cmake_cache
-from sushicore.build_tree import K_DEFAULT_BUILD_TYPE, refuse_another_build_type, tree_dir
+from sushicore.build_tree import K_DEFAULT_BUILD_TYPE, tree_dir
 from sushicore.cmake_driver import CMakeDriver
 from sushicore.discovery import ExecutableIndex
 from sushicore.proc import CommandRunner, ConsoleLike, Runner
@@ -30,7 +30,7 @@ from sushicore.run_program import run_program
 from sushicore.testing import ModuleTests, SanitizedTests, TestLabel, run_tests, select_labels
 from sushicore.testing.program_runner import ProgramRunner
 from sushicore.toolchain_args import c_compiler_for
-from sushicore.tree_reuse import refuse_unreusable_tree
+from sushicore.tree_guard import refuse_unfit_tree
 
 from .. import console
 from ..config import PROFILE, Config, find_project_root, load_config
@@ -222,10 +222,9 @@ def _configure(space: Workspace, tree: Path, cmake_type: str, command: list[str]
             with another generator, or for another source folder.
         sushicore.build_admission.BuildStoppedError: the owner stopped builds of *tree*.
     """
-    refuse_another_build_type(tree, cmake_type, defines)
-    build_admission.refuse_a_stopped_gate(tree)
-    refuse_unreusable_tree(space.driver, tree, generator=space.config.resolved_generator(),
-                           root=source or space.root, program="sp")
+    refuse_unfit_tree(space.driver, tree, build_type=cmake_type,
+                      generator=space.config.resolved_generator(), source=source or space.root,
+                      program="sp", defines=defines)
     return space.driver.configure([*command, *_gate_arguments(space.config, tree)],
                                   cwd=space.root, env=env)
 
