@@ -211,8 +211,11 @@ def _gate_arguments(cfg: Config, tree: Path) -> list[str]:
 
 
 def _configure(space: Workspace, tree: Path, cmake_type: str, command: list[str],
-               defines: Sequence[str], env: dict[str, str]) -> int:
+               defines: Sequence[str], env: dict[str, str], source: Path | None = None) -> int:
     """Configures *tree* with *command* and the gate, once the tree is known to be its own.
+
+    Args:
+        source: The folder *command* configures from; the checkout root when None.
 
     Raises:
         sushicore.errors.ConfigError: *tree* is configured as another build type than *cmake_type*,
@@ -222,7 +225,7 @@ def _configure(space: Workspace, tree: Path, cmake_type: str, command: list[str]
     refuse_another_build_type(tree, cmake_type, defines)
     build_admission.refuse_a_stopped_gate(tree)
     refuse_unreusable_tree(space.driver, tree, generator=space.config.resolved_generator(),
-                           root=space.root, program="sp")
+                           root=source or space.root, program="sp")
     return space.driver.configure([*command, *_gate_arguments(space.config, tree)],
                                   cwd=space.root, env=env)
 
@@ -376,7 +379,7 @@ def _test_package(space: Workspace, tree: Path, env: dict[str, str], config: str
                     [driver.cmake(cfg), "-S", str(root / K_PACKAGE_SOURCE),
                      "-B", str(consumer), f"-DCMAKE_BUILD_TYPE={config}",
                      f"-DCMAKE_PREFIX_PATH={prefix}", *_compiler_arguments(cfg)],
-                    (), env)
+                    (), env, source=root / K_PACKAGE_SOURCE)
     if rc != 0:
         return rc
     rc = _compile(space, consumer, env, config)

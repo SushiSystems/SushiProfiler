@@ -321,6 +321,17 @@ def test_test_with_package_installs_then_builds_and_runs_the_consumer(project):
     assert Path(_value_after(ctest, "--test-dir")).name == "package"
     assert any(part.startswith("-DCMAKE_CXX_COMPILER_LAUNCHER=") for part in configure)
 
+def test_a_second_package_test_configures_the_consumer_tree_again(project):
+    tree = project.configure_tree("Debug")
+    consumer = tree / "package"
+    consumer.mkdir()
+    home = (project.root / "tests" / "package").as_posix()
+    (consumer / "CMakeCache.txt").write_text(
+        f"CMAKE_GENERATOR:INTERNAL=Ninja\nCMAKE_HOME_DIRECTORY:INTERNAL={home}\n",
+        encoding="utf-8")
+
+    assert project_service.test(package=True, workspace=project.workspace) == 0
+
 
 def test_check_runs_the_package_check_command_over_the_checkout(project):
     assert project_service.check(workspace=project.workspace) == 0
