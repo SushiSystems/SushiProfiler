@@ -19,10 +19,6 @@ class SystemHost:
         """Returns a copy of ``os.environ``."""
         return dict(os.environ)
 
-    def variable(self, name: str) -> str:
-        """Returns the value of the variable *name* in ``os.environ``, or '' when it is not set."""
-        return os.environ.get(name, "")
-
     def which(self, name: str) -> str | None:
         """Returns the path ``shutil.which`` finds for *name*, or None."""
         return shutil.which(name)

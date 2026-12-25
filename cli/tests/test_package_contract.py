@@ -75,10 +75,10 @@ def test_the_package_command_is_registered_with_its_options():
         assert option in text
 
 
-def test_load_config_reads_the_compiler_the_environment_names():
-    host = MemoryHost(variables={config.K_STACK_CXX_ENV: "/stack/clang++"})
+def test_load_config_reads_the_compiler_the_environment_names(monkeypatch):
+    monkeypatch.setenv("SUSHISTACK_CXX", "/stack/clang++")
 
-    assert config.load_config(host).stack_cxx == "/stack/clang++"
+    assert config.load_config().stack_cxx == "/stack/clang++"
 
 
 def test_the_fragment_names_the_cli():

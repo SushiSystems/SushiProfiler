@@ -26,9 +26,6 @@ PROFILE = ModuleProfile(
     env_fields=("cxx", "generator", "cmake_exe", "ctest_exe", "ninja_exe", "vs_vcvars"),
 )
 
-#: The compiler a consumer's package build hands the CLI; it outranks the configured one.
-K_STACK_CXX_ENV = "SUSHISTACK_CXX"
-
 _MODULE = ModuleConfig(PROFILE, use_workspace_config=True)
 
 find_project_root = _MODULE.find_project_root
@@ -42,15 +39,13 @@ class Config(ToolConfig):
     # Empty, so CMake picks the platform default when no compiler is found.
     generator: str = ""
 
-    # The compiler SUSHISTACK_CXX names; empty outside a package build. It outranks `cxx`.
+    # The compiler a package build hands down; sushicore fills it in and it outranks `cxx`.
     stack_cxx: str = ""
 
     def resolved_compiler(self, host: Host | None = None) -> str:
         """Returns the C++ compiler: SUSHISTACK_CXX, else the pinned one, else clang++ on *host*."""
-        if self.stack_cxx:
-            return self.expand(self.stack_cxx)
-        if self.cxx:
-            return self.expand(self.cxx)
+        if self.stack_cxx or self.cxx:
+            return self.expand(self.stack_cxx or self.cxx)
         return (host or SystemHost()).which("clang++") or ""
 
     def resolved_ninja(self, host: Host | None = None) -> str:
@@ -75,8 +70,6 @@ class Config(ToolConfig):
         return generator.startswith(("Visual Studio", "Xcode"))
 
 
-def load_config(host: Host | None = None) -> Config:
-    """Returns the layered configuration, with SUSHISTACK_CXX read from *host*."""
-    cfg = _MODULE.load(Config)
-    cfg.stack_cxx = (host or SystemHost()).variable(K_STACK_CXX_ENV)
-    return cfg
+def load_config() -> Config:
+    """Returns the layered configuration, with the compiler a package build hands down."""
+    return _MODULE.load(Config)

@@ -19,10 +19,6 @@ class Host(Protocol):
         """Returns a copy of every environment variable; changing the copy changes nothing."""
         ...
 
-    def variable(self, name: str) -> str:
-        """Returns the value of the variable *name*, or '' when it is not set."""
-        ...
-
     def which(self, name: str) -> str | None:
         """Returns the path of the executable *name*, or None when it is not found."""
         ...

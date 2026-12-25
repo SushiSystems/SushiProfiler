@@ -27,10 +27,6 @@ class MemoryHost:
         """Returns a copy of the variables."""
         return dict(self.variables)
 
-    def variable(self, name: str) -> str:
-        """Returns the value of the variable *name*, or '' when it is not in the variables."""
-        return self.variables.get(name, "")
-
     def which(self, name: str) -> str | None:
         """Returns the path the executables map gives *name*, or None."""
         return self.executables.get(name)

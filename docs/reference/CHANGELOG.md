@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-12-25 — cli: Raised sushicore to 0.28.0 and took the compiler a package build hands down from it (`cli/sushiprofiler/config.py`).
+- 2026-12-25 — cli: Removed `variable()` from the `Host` port, which nothing calls now (`cli/sushiprofiler/host.py`).
+- 2026-12-25 — cli: Fixed the build report missing builds before which ninja rewrote its log (`cli/sushiprofiler/services/project.py`).
 - 2026-12-23 — cli: Raised sushicore to 0.27.1 with the other repositories of the stack (`cli/pyproject.toml`).
 - 2026-12-23 — tests: Fixed the tests building against a GoogleTest that only lies on `PATH`, such as a conda one (`cmake/SushiProfilerTests.cmake`).
 - 2026-12-23 — cli: Raised sushicore to 0.27.0 with the other repositories of the stack (`cli/pyproject.toml`).

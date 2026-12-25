@@ -25,6 +25,7 @@ from sushicore import build_admission, build_report, cmake_cache
 from sushicore.build_tree import K_DEFAULT_BUILD_TYPE, tree_dir
 from sushicore.cmake_driver import CMakeDriver
 from sushicore.discovery import ExecutableIndex
+from sushicore.ninja_log import NinjaLogMark, mark_ninja_log
 from sushicore.proc import CommandRunner, ConsoleLike, Runner
 from sushicore.run_program import run_program
 from sushicore.testing import ModuleTests, SanitizedTests, TestLabel, run_tests, select_labels
@@ -295,17 +296,16 @@ def build(build_type: BuildType | None = None,
         if rc != 0:
             return rc
 
-    offset = build_report.ninja_log_offset(tree)
+    mark = mark_ninja_log(tree)
     rc = _compile(space, tree, env, K_CMAKE_BUILD_TYPE[build_type])
     if report:
-        _print_report(space, tree, offset)
+        _print_report(space, tree, mark)
     return rc
 
 
-def _print_report(space: Workspace, tree: Path, offset: int) -> None:
-    """Prints the report of the build that appended to the log of *tree* from *offset*, and
-    writes it into *tree*."""
-    measured = build_report.of_build(tree, offset, build_admission.state_dir(tree))
+def _print_report(space: Workspace, tree: Path, mark: NinjaLogMark) -> None:
+    """Prints the report of the build that ran in *tree* after *mark*, and writes it into *tree*."""
+    measured = build_report.of_build(tree, mark, build_admission.state_dir(tree))
     for line in measured.lines():
         space.console.info(line)
     space.console.info(f"Report: {measured.write(tree)}")

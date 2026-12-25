@@ -21,11 +21,11 @@ only its own files.
 
 ## host.py
 
-The `Host` port is how `sp` reads the environment and finds an executable: `environment()` (a copy),
-`variable(name)` and `which(name)`. `host_system.py` answers it from `os.environ` and `shutil.which`;
+The `Host` port is how `sp` reads the environment and finds an executable: `environment()` (a copy)
+and `which(name)`. `host_system.py` answers it from `os.environ` and `shutil.which`;
 `host_memory.py` answers it from two maps, for tests. `Config.resolved_compiler`, `resolved_ninja`,
-`resolved_generator` and `is_multi_config`, `load_config` and `env.load_build_env` take a `host`; none
-means the system one.
+`resolved_generator`, `is_multi_config` and `env.load_build_env` take a `host`; none means the
+system one.
 
 ## Package contract
 

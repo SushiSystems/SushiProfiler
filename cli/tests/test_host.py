@@ -44,17 +44,6 @@ class HostContract:
 
         assert host.environment() == before
 
-    def test_a_variable_reads_what_the_environment_holds(self):
-        host, _, _ = self.make()
-        name = next(iter(host.environment()))
-
-        assert host.variable(name) == host.environment()[name]
-
-    def test_a_variable_that_is_not_set_reads_empty(self):
-        host, _, _ = self.make()
-
-        assert host.variable(K_ABSENT_NAME) == ""
-
     def test_an_executable_that_is_found_gives_its_path(self):
         host, name, path = self.make()
 
