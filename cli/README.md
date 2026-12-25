@@ -1,9 +1,11 @@
 # cli
 
-The `sp` command line interface. `sushiprofiler/cli.py` parses the four commands, `build`, `test`,
-`bench` and `check`, and the `record` group, registers the shared `package` command, and `sushiprofiler/services/project.py` does the work. The `docs` group, with its one command
-`bundle`, the config loader, the console, the process runner and the CMake driver come from
-sushicore, at the version `pyproject.toml` pins. `tests/` is the pytest suite:
+The `sp` command line interface. `sushiprofiler/cli.py` parses the commands `build`, `test`,
+`bench`, `run`, `clean` and `check` and the `record` group, and a module of
+`sushiprofiler/services/` does the work of each. It also registers sushicore's shared `package`
+command. The `docs` group, with its one command `bundle`, the config loader, the console, the
+process runner and the CMake driver come from sushicore, at the version `pyproject.toml` pins.
+`tests/` is the pytest suite:
 `cd cli && python -m pytest tests -q`.
 
 ## config.py
@@ -53,21 +55,34 @@ folder first on PATH unless PATH finds that compiler by itself, its `lib` folder
 environment that `vcvars64.bat` produces, cached in the build tree. sushicore's `CompilerBuildEnv`
 composes it. A compiler in `/usr/bin` or `/bin`, and one named without a path, add no folder.
 
-## services/project.py
+## services/
+
+| Module | Holds |
+| --- | --- |
+| `build.py`, `cmake_steps.py` | `sp build`: when a tree needs a configure, the arguments of this machine, the two cmake steps |
+| `testing.py`, `package_check.py` | `sp test`, and the consumer of `sp test --package` |
+| `bench.py`, `record.py`, `run.py`, `check.py` | `sp bench`, the `sp record` group, `sp run` and `sp check` |
+| `checkers.py`, `clean_target.py` | The shared checkers and their rules; what `sp clean` acts on |
+| `build_type.py`, `sanitizer.py`, `build_trees.py`, `tree_switches.py` | The types, the sanitizers, the tree of each pair, the switches of its contents |
+| `workspace.py`, `service_console.py` | What a service acts on and prints through |
 
 Debug is the default type; `sp bench` runs the release one. A tree is `build/<name>-<type>`,
 with the names `default`, `asan` and `tsan`, so each sanitizer and each type has a tree of its own
 and switching rebuilds nothing. A configure refuses a tree configured as another type, and a
 `-D CMAKE_BUILD_TYPE`; it also refuses a tree whose builds the owner stopped, and installs the
-memory gate of sushicore (`build_admission`) with the compiler cache. The compile runs the jobs
-of the `build_jobs` key, else one per hardware thread. `sp build --report` prints and writes the report of the build. `sp test` leaves the quarantined tests out. `sp test --package`
-installs the tree, builds `tests/package/` against the install and runs its test. `sp build
---benchmarks` turns on `SP_BUILD_BENCHMARKS`, and `sp bench` runs every `sp_bench_*` program in
-`build/default-release/benchmarks/Release/` in name order. `sp record show|compare|check|validate` runs `sp_record` from
-`build/default-<type>/applications/<Config>/` in the current folder, so relative record paths work, and exits
-with its code. `sp check` runs the nine shared checkers and, with
+memory gate of sushicore (`build_admission`) with the compiler cache. The compile takes the jobs
+of the `build_jobs` key, else one per hardware thread. `sp build --report` prints and writes the
+report of the build.
+
+`sp test` leaves the quarantined tests out. `sp test --package` installs the tree, builds
+`tests/package/` against the install and runs its test. `sp build --benchmarks` turns on
+`SP_BUILD_BENCHMARKS`, and `sp bench` runs every `sp_bench_*` program in
+`build/default-release/benchmarks/Release/` in name order. `sp record show|compare|check|validate`
+runs `sp_record` from `build/default-<type>/applications/<Config>/` in the current folder, so
+relative record paths work, and exits with its code. `sp check` runs the shared checkers and, with
 `--rule`, only those whose `--list-rules` names the rule.
-Each of `build`, `test`, `bench`, `record` and `check` takes a `Workspace`: the root, the configuration,
-the console, the command runner and, when given, the environment the commands run under. `sp`
-passes the checkout it runs in; a test passes a scratch checkout over sushicore's `RecordingRunner`
-and `RecordingConsole`, which start nothing.
+
+Each command's function takes a `Workspace`: the root, the configuration, the console, the command
+runner and, when given, the environment the commands run under. `sp` passes the checkout it runs in;
+a test passes a scratch checkout over sushicore's `RecordingRunner` and `RecordingConsole`, which
+start nothing.

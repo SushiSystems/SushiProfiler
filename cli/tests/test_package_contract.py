@@ -17,9 +17,8 @@ from sushicore import deps_fragment
 from typer.testing import CliRunner
 
 from sushiprofiler import cli, config
-from sushiprofiler.host_memory import MemoryHost
-from sushiprofiler.services import project as project_service
-from sushiprofiler.services.project import BuildType
+from sushiprofiler.services import build as build_service
+from sushiprofiler.services.build_type import BuildType
 
 pytestmark = pytest.mark.medium
 
@@ -33,8 +32,8 @@ def _value_after(command: list[str], flag: str) -> str:
 
 
 def test_a_lean_build_configures_the_named_tree_without_tests_applications_or_benchmarks(project):
-    assert project_service.build(BuildType.RELEASE, lean=True, tree_path="build/pkg-x",
-                                 workspace=project.workspace) == 0
+    assert build_service.build(BuildType.RELEASE, lean=True, tree_path="build/pkg-x",
+                               workspace=project.workspace) == 0
 
     configure = project.commands[0]
     assert Path(_value_after(configure, "-B")) == project.root / "build" / "pkg-x"
@@ -43,7 +42,7 @@ def test_a_lean_build_configures_the_named_tree_without_tests_applications_or_be
 
 
 def test_a_default_build_asks_for_the_tests_and_the_applications(project):
-    assert project_service.build(BuildType.RELEASE, workspace=project.workspace) == 0
+    assert build_service.build(BuildType.RELEASE, workspace=project.workspace) == 0
 
     configure = project.commands[0]
     assert "-DSP_BUILD_TESTS=ON" in configure and "-DSP_BUILD_APPLICATIONS=ON" in configure
@@ -53,14 +52,14 @@ def test_a_default_build_asks_for_the_tests_and_the_applications(project):
 def test_a_lean_build_reconfigures_a_tree_that_has_tests(project):
     project.configure_tree("Release", tests="ON")
 
-    assert project_service.build(BuildType.RELEASE, lean=True, workspace=project.workspace) == 0
+    assert build_service.build(BuildType.RELEASE, lean=True, workspace=project.workspace) == 0
 
     assert "-S" in project.commands[0]
 
 
 def test_lean_refuses_the_benchmarks(project):
-    assert project_service.build(BuildType.RELEASE, lean=True, benchmarks=True,
-                                 workspace=project.workspace) == 2
+    assert build_service.build(BuildType.RELEASE, lean=True, benchmarks=True,
+                               workspace=project.workspace) == 2
 
     assert project.commands == []
     assert project.console.texts("error")

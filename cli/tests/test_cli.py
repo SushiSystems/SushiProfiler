@@ -2,7 +2,7 @@
 # SushiProfiler - https://github.com/SushiSystems/SushiProfiler
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
-"""Tests that each `sp` command parses its options and hands them to the project service.
+"""Tests that each `sp` command parses its options and hands them to its service.
 
 Each command runs against the `project` fixture's workspace, handed in as the context object, so
 what a command passed on shows in the argv the workspace's runner recorded.
