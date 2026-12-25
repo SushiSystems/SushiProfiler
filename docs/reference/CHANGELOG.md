@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-25 — cli: Raised sushicore to 0.29.2, which ends what a stopped command left running and never waits for a dead build edge (`cli/pyproject.toml`).
 - 2026-12-25 — cli: Fixed `sp build` and `sp test` ignoring the `build_jobs` config key, and raised sushicore to 0.29.0 (`services/project.py`).
 - 2026-12-25 — cli: Raised sushicore to 0.28.0 and took the compiler a package build hands down from it (`cli/sushiprofiler/config.py`).
 - 2026-12-25 — cli: Removed `variable()` from the `Host` port, which nothing calls now (`cli/sushiprofiler/host.py`).
