@@ -25,6 +25,7 @@ from sushicore import build_admission, build_report, cmake_cache
 from sushicore.build_tree import K_DEFAULT_BUILD_TYPE, tree_dir
 from sushicore.cmake_driver import CMakeDriver
 from sushicore.discovery import ExecutableIndex
+from sushicore.job_resolution import resolve_jobs
 from sushicore.ninja_log import NinjaLogMark, mark_ninja_log
 from sushicore.proc import CommandRunner, ConsoleLike, Runner
 from sushicore.run_program import run_program
@@ -231,9 +232,13 @@ def _configure(space: Workspace, tree: Path, cmake_type: str, command: list[str]
 
 
 def _compile(space: Workspace, tree: Path, env: dict[str, str], config: str) -> int:
-    """Compiles *tree* at the hardware thread count; the gate holds each edge back until it fits."""
+    """Compiles *tree* with the jobs of the build_jobs key, else one per hardware thread.
+
+    The gate holds each edge back until it fits.
+    """
     return space.driver.compile(space.config, tree, cwd=space.root, env=env, config=config,
-                                jobs=build_admission.hardware_threads())
+                                jobs=resolve_jobs(None, space.config.build_jobs,
+                                                  build_admission.hardware_threads))
 
 
 def _needs_configure(space: Workspace, tree: Path, build_type: BuildType,
@@ -321,7 +326,7 @@ def test(build_type: BuildType | None = None, sizes: Sequence[TestLabel] = (),
         sizes: The sizes to run; none runs small and medium.
         filter: A ctest -R regex over the `Suite.Case` names.
         sanitizer: Builds and tests that sanitizer's tree.
-        jobs: Tests run at once; none leaves the count to ctest.
+        jobs: Tests run at once; none takes the build_jobs key, else the count sushicore chooses.
         package: Also installs the tree, builds tests/package/ against the install and runs
             its test.
         repeat: Reruns each test up to this many times, stopping at its first failure.
@@ -347,6 +352,7 @@ def test(build_type: BuildType | None = None, sizes: Sequence[TestLabel] = (),
         run_program=ProgramRunner(tree, space.runner.run, env),
         # The build above succeeded just now, so the tree is current whatever its generator.
         rebuilt=lambda directory: True,
+        configured_jobs=lambda: cfg.build_jobs,
         sanitized=_sanitized_tests(space, build_type))
     selection = select_labels(sizes, every_size=every_size)
     rc = run_tests(module, selection, name_filter=filter, repeat=repeat, jobs=jobs, every_size=every_size,

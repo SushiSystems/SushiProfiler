@@ -28,7 +28,8 @@ sp build --report             # also times the edges and the memory the build us
 
 Every build type has a tree of its own, so switching types never recompiles one. A configure
 of a tree under another type than its own is refused. Each configure installs the memory gate
-of sushicore, and the compile runs at the hardware thread count; `--report` prints the edges
+of sushicore, and the compile runs the jobs of the `build_jobs` key in `cli/config.toml`, else
+one per hardware thread; `--report` prints the edges
 per kind, the slowest ones and the lowest free memory, and writes `build_report.json` into the
 tree. Benchmarks measure the type that ships: `sp build --benchmarks --type release`, then
 `sp bench`.
