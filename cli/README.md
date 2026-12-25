@@ -48,8 +48,10 @@ module wires.
 ## env.py
 
 With a compiler found, cmake and ctest run under the environment of the host (the process's), with the compiler's
-folder first on PATH and, on Windows with `vs_vcvars` set, the Visual Studio environment that
-`vcvars64.bat` produces, cached in the build tree.
+folder first on PATH unless PATH finds that compiler by itself, its `lib` folder on
+`LD_LIBRARY_PATH` outside Windows, and, on Windows with `vs_vcvars` set, the Visual Studio
+environment that `vcvars64.bat` produces, cached in the build tree. sushicore's `CompilerBuildEnv`
+composes it. A compiler in `/usr/bin` or `/bin`, and one named without a path, add no folder.
 
 ## services/project.py
 

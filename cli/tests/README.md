@@ -12,7 +12,8 @@ the timeout from it.
 - `test_console.py`: small, a `LazyConsole` not yet used has built nothing and asked for no folder,
   and `console.wired()` is a `LazyConsole`; medium, `--help` works outside a checkout (it changes the working folder).
 - `test_env.py`: small, without a compiler the environment is the host's, as a copy; medium, a found
-  compiler's folder comes first on PATH (it creates the build folder under a temporary folder).
+  compiler's folder comes first on PATH, and a compiler that PATH finds leaves PATH as it is (both
+  create the build folder under a temporary folder).
 - `test_host.py`: `HostContract`, the promises of the `Host` port, run on `MemoryHost` (small) and on
   `SystemHost` (medium, it reads the real environment).
 - `test_main.py`: medium. `python -m sushiprofiler --help` runs in a child process.

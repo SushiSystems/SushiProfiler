@@ -48,3 +48,16 @@ class TestWithACompiler:
         built = env.load_build_env(cfg, tmp_path / "build", host)
 
         assert built["PATH"].split(os.pathsep)[0] == str(compiler.parent)
+
+    def test_a_compiler_the_path_finds_leaves_the_path(self, tmp_path):
+        """/usr/bin came first again, and cmake was the older one that lies there."""
+        compiler = tmp_path / "bin" / ("clang++.exe" if os.name == "nt" else "clang++")
+        compiler.parent.mkdir()
+        compiler.write_text("", encoding="utf-8")
+        compiler.chmod(0o755)
+        path = os.pathsep.join([str(tmp_path / "newer"), str(compiler.parent)])
+        cfg = Config(cxx=str(compiler), platform="linux")
+
+        built = env.load_build_env(cfg, tmp_path / "build", MemoryHost(variables={"PATH": path}))
+
+        assert built["PATH"] == path
