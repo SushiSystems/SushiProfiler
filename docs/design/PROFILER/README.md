@@ -68,10 +68,11 @@ The tiers, lowest first, each depending only on those before it:
 The record tier does not depend on the session tier, so a record on disk is analysed with no
 session running.
 
-The detail is in four pages:
+The detail is in five pages:
 
 - [CAPTURE_AND_SESSION.md](CAPTURE_AND_SESSION.md): the modules, the event layout, the hot path,
   the event kinds beyond zones, periods and the window, the session, sources, configuration.
+- [LIVE_SESSION.md](LIVE_SESSION.md): why a running session can be read, paused and changed as it can.
 - [RECORD_AND_ANALYSES.md](RECORD_AND_ANALYSES.md): the run record, the analyses, checks, and the
   measurement rules.
 - [CLIENTS.md](CLIENTS.md): what SushiRuntime, SushiBLAS and SushiAI add at their own tiers.

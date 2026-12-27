@@ -41,6 +41,15 @@ The record tier does not depend on the session tier, so `sp record show` analyse
 running. A lower tier never includes a higher one; the layering checker the other repositories run
 holds.
 
+`SushiProfiler::SushiProfiler` is a shared library, because a process has one collector only when every
+image reaches the same one. A function table would cost an indirect call for each zone, and a collector
+in each library would hide a library's zones from its host. A plug-in that must not share its host's
+collector links `SushiProfiler::SushiProfilerStatic`.
+
+A client library registers its parts through one function that returns the object owning them
+([`CLIENT_LIBRARY.md`](../../guides/CLIENT_LIBRARY.md)), so every library has the same shape and the type
+shows who owns what.
+
 Attribute keys are a contract between the library that writes them and the analysis that reads
 them. Each library declares its keys as constants in one header and lists them on one page,
 `docs/reference/PROFILER_KEYS.md`; the record stores the key names, so a renamed key shows as
@@ -213,6 +222,9 @@ class Source
 };
 ```
 
+`begin`, `collect` and `end` run on the consumer thread, and the `SourceContext` given to `begin` stays
+valid until `end` returns, so a source names things and adds tracks inside `collect` without a lock.
+
 A source that receives its data on another thread, as SushiRuntime's does after each run, queues
 it and hands it over in `collect`. `collect` runs on the consumer thread.
 
@@ -220,7 +232,7 @@ A span's period is the one whose steady-clock span holds the work's start: `coll
 closed period's `PeriodSpan` (index, start, end), and the source hands over the work that started
 inside it, so the source needs no handle to a timeline. Work that started before the span it is
 given arrived too late for its period; the source drops it with `SpanSink::drop_late`, which the
-run's drop count records. A repeated
+run's drop count records. Reopening a period would cost every client for one late source. A repeated
 dispatch of one node keeps its `invocation` as an attribute, so no two dispatches collapse.
 
 An `EnvironmentContributor` adds named facts to the record's `environment` when the session
