@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-27 — deps: Raised `sushicore` to 0.31.0, which reads both versions of a benchmark's results and leaves slowed rows out of a report (`cli/pyproject.toml`).
 - 2026-12-25 — cli: Fixed `sp build` taking an older cmake from `/usr/bin` on Linux: the folder of a compiler that `PATH` finds stays in its place (`cli/sushiprofiler/env.py`).
 - 2026-12-25 — cli: Raised sushicore to 0.29.3, which ends what a stopped command left running and never waits for a dead build edge (`cli/pyproject.toml`).
 - 2026-12-25 — cli: Fixed `sp build` and `sp test` ignoring the `build_jobs` config key, and raised sushicore to 0.29.0 (`services/project.py`).
