@@ -80,6 +80,17 @@ def test_build_passes_the_report_flag(project):
     assert any(line.startswith("Report: ") for line in project.console.texts("info"))
 
 
+@pytest.mark.parametrize(("flags", "keeps_going"), [((), False), (("--keep-going",), True)])
+def test_build_goes_on_after_an_error_only_when_asked(project, flags, keeps_going):
+    """`sp build --keep-going` hands the wish to the compile, and a plain build does not."""
+    project.configure_tree("Debug")
+
+    result = _invoke(project, "build", *flags)
+
+    assert result.exit_code == 0
+    assert (project.commands[-1][-3:] == ["--", "-k", "0"]) is keeps_going
+
+
 def test_build_passes_benchmarks(project):
     result = _invoke(project, "build", "--benchmarks")
 

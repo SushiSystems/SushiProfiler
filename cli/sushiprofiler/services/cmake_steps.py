@@ -58,11 +58,16 @@ def configure_tree(space: Workspace, tree: Path, cmake_type: str, command: list[
                                   cwd=space.root, env=env)
 
 
-def compile_tree(space: Workspace, tree: Path, env: dict[str, str], config: str) -> int:
+def compile_tree(space: Workspace, tree: Path, env: dict[str, str], config: str,
+                 keep_going: bool = False) -> int:
     """Compiles *tree* with the jobs of the build_jobs key, else one per hardware thread.
 
     The gate holds each edge back until it fits.
+
+    Args:
+        keep_going: Goes on after an error with every step that does not need the failed one.
     """
     return space.driver.compile(space.config, tree, cwd=space.root, env=env, config=config,
                                 jobs=resolve_jobs(None, space.config.build_jobs,
-                                                  build_admission.hardware_threads))
+                                                  build_admission.hardware_threads),
+                                keep_going=keep_going)

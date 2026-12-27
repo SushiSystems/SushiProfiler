@@ -23,6 +23,7 @@ sp build --type release       # its own tree, build/default-release/
 sp build --sanitize address   # ASan and UBSan, in build/asan-debug/
 sp build --sanitize thread    # ThreadSanitizer, in build/tsan-debug/
 sp build -D SP_BUILD_TESTS=OFF
+sp build --keep-going         # after an error, go on with every step that does not need it
 sp build --report             # also times the edges and the memory the build used
 ```
 

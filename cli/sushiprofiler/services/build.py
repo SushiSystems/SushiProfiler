@@ -38,7 +38,7 @@ def _needs_configure(space: Workspace, tree: Path, build_type: BuildType,
 def build(build_type: BuildType | None = None,
           defines: Sequence[str] = (), sanitizer: Sanitizer | None = None,
           benchmarks: bool | None = None, lean: bool = False,
-          tree_path: str | None = None, report: bool = False,
+          tree_path: str | None = None, keep_going: bool = False, report: bool = False,
           workspace: Workspace | None = None) -> int:
     """Configures the tree of *sanitizer* and *build_type* when it needs it or *defines* are
     given, then compiles it.
@@ -51,6 +51,7 @@ def build(build_type: BuildType | None = None,
             what the tree has.
         lean: Builds no tests, applications or benchmarks; what a library package is built as.
         tree_path: The tree to build in, below the project root, in place of the default one.
+        keep_going: Goes on after an error with every step that does not need the failed one.
         report: Measures the build, then prints its report and writes it into the tree.
         workspace: The checkout to build; none builds the one `sp` runs in.
 
@@ -81,7 +82,7 @@ def build(build_type: BuildType | None = None,
             return rc
 
     mark = mark_ninja_log(tree)
-    rc = compile_tree(space, tree, env, K_CMAKE_BUILD_TYPE[build_type])
+    rc = compile_tree(space, tree, env, K_CMAKE_BUILD_TYPE[build_type], keep_going)
     if report:
         _print_report(space, tree, mark)
     return rc
