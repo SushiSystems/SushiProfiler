@@ -1,6 +1,6 @@
 # SushiProfiler
 
-**Status:** Open — approved by the owner; phases 1 and 2 built, phases 3 to 11 planned, phase 3 next
+**Status:** Open — phases 7-11 to be verified
 **About:** A general-purpose profiler for any C++17 program: zones, counters, values, flows and device spans over marked periods, kept as a run record that is analysed, compared and checked.
 **Modules:** `modules/foundation/clock`, `modules/foundation/events`, `modules/capture/sites`, `modules/capture/rings`, `modules/capture/collector`, `modules/capture/zones`, `modules/capture/lock_wait`, `modules/capture/periods`, `modules/foundation/json`, `modules/record/record`, `modules/record/record_json`, `modules/record/statistics`, `modules/record/analysis`, `modules/record/record_writers`, `modules/record/compare`, `modules/record/checks`, `modules/session/config`, `modules/session/window`, `modules/session/sources`, `modules/session/environment`, `modules/session/fold`, `modules/session/stream_writers`, `modules/session/registry`, `modules/session/consumer`, `modules/session/session`, `modules/tools/record_tool`
 
@@ -96,22 +96,21 @@ itself; phase 3 set the row to that bound. The YOLOv5n row is phase 7's to measu
 
 | Id | Phase | State |
 | --- | --- | --- |
-| 1 | SushiProfiler: `clock`, `events`, `sites`, `rings`, `collector`, `zones`, `lock_wait`, `periods`; the zone, ring and allocation tests; the budget benchmarks | built |
-| 2 | SushiProfiler: `config`, `registry`, `window`, `sources`, `environment`, `fold`, `consumer`, `session`, `record`, `statistics`, `analysis`, the writers, `compare`, checks, `sp record show / compare / check / validate` | built |
-| 3 | SushiProfiler v0.2.0: the shared library, the source contract (period span, context lifetime, late work), the registration pattern, zone runs for `device_idle` | planned |
-| 4 | SushiProfiler v0.3.0: a live view of closed periods, retention, writers toggled in a session, pause, every period, per-period facts from sources, per-source delays | planned |
-| 5 | SushiRuntime: the device source, the node table, the runtime's own zones | planned |
-| 6 | SushiBLAS: cost rules stated as span attributes, `device_ceilings` stated as facts, the benchmark harness on a timeline | planned |
-| 7 | SushiAI: stage zones, timelines, attribution, the run-file section, `sa profile` | planned |
+| 1 | SushiProfiler: `clock`, `events`, `sites`, `rings`, `collector`, `zones`, `lock_wait`, `periods`; the zone, ring and allocation tests; the budget benchmarks | verified |
+| 2 | SushiProfiler: `config`, `registry`, `window`, `sources`, `environment`, `fold`, `consumer`, `session`, `record`, `statistics`, `analysis`, the writers, `compare`, checks, `sp record show / compare / check / validate` | verified |
+| 3 | SushiProfiler v0.3.0: the shared library, the source contract (period span, context lifetime, late work), the registration pattern, zone runs for `device_idle` | verified |
+| 4 | SushiProfiler v0.3.0: a live view of closed periods, retention, writers toggled in a session, pause, every period, per-period facts from sources, per-source delays | verified |
+| 5 | SushiRuntime: the device source, the node table, the runtime's own zones | verified |
+| 6 | SushiBLAS: cost rules stated as span attributes, `device_ceilings` stated as facts, the benchmark harness on a timeline | verified |
+| 7 | SushiAI: stage zones, timelines, attribution, the run-file section, `sa profile` | built |
 | 8 | SushiAI: where a YOLOv5n step goes, written up from records | planned |
-| 9 | SushiDSP: the benchmark harness on a budget timeline, solver counters, checks in place of hand-timed tests | planned |
-| 10 | SushiTrack: a period per frame with zones and counters per stage; benchmark tables from records | planned |
+| 9 | SushiDSP: the benchmark harness on a budget timeline, solver counters, checks in place of hand-timed tests. Missing: what phase 16 of SushiDSP's SUSHIDSP topic lists | building |
+| 10 | SushiTrack: a period per frame with zones and counters per stage; benchmark tables from records. Missing: the tables, phase 10 of SushiTrack's PROFILING topic | building |
 | 11 | A C ABI and a Python record writer; a Tracy consumer; what-if from the dependency graph; a memory timeline; hardware counters | planned |
 
 Each phase lands with its tests, module READMEs and changelog lines in the repository it names,
-and each repository releases before the one above pins it. Phases 9 and 10 wait on phase 2's release only.
-SushiEngine's move onto SushiProfiler is proposed to the session working there, with a shim from
-`SE_ZONE` to `SP_ZONE` that keeps the editor's Profiler window working.
+and each repository releases before the one above pins it. SushiEngine records through SushiProfiler
+too: its `SE_ZONE` forwards to `SP_ZONE`, and the editor's Profiler window reads the record.
 
 The acceptance criteria and the design record of the approval are in SushiAI's work folder
 `docs/agent/2026_10_26_PROFILER/SPEC.md`.

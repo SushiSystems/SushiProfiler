@@ -1,7 +1,7 @@
 # Build throughput
 
-**Status:** Open — phases 1-4 to be verified
-**About:** SushiBuild policy adoption, single-compile library targets, opt-in header checks, shared PCH and unity test batching
+**Status:** Shipped — 2026-12-27
+**About:** SushiBuild policy adoption, an option for the static form, opt-in header checks, shared PCH and unity test batching
 **Modules:** `cmake`
 
 ## Problem
@@ -28,15 +28,15 @@ build-system defects:
 ## Solution
 
 Adopt `include(SushiBuild)` from `sushicore`, gate standalone header checks behind an opt-in
-option, compile visibility-invariant library implementation units once in a shared `OBJECT`
-library, and enable reused precompiled headers and unity test batching.
+option, let a consumer leave the static form out, and enable reused precompiled headers and unity
+test batching.
 
 - Upgrade `CMakeLists.txt` to CMake 3.29 and call `include(SushiBuild)` (`sushi_build_policy()`,
   `sushi_pin_abi()`, `sushi_sanitizers()`), removing local copies of ABI pinning and sanitizer
   definitions.
 - Gate `sushiprofiler_add_header_check()` behind `SP_HEADER_CHECKS` defaulting to `OFF` through
   `sushicore`'s shared header-check module, eliminating 101 compiles from every default and `pkg-*`
-  build while keeping CI verification intact.
+  build. No CI job turns the option on.
 - Gate `sushiprofiler_static` behind `SP_BUILD_STATIC` (default `ON`). Sharing one `OBJECT` library
   across `sushiprofiler` (`SHARED`) and `sushiprofiler_static` (`STATIC`) was ruled out because
   SushiProfiler's implementation units transitively include `SUSHIPROFILER_API`, embedding Windows
@@ -67,8 +67,8 @@ library, and enable reused precompiled headers and unity test batching.
   `sushiprofiler_static` behind `SP_BUILD_STATIC` cleanly separates optional static packaging from
   the shared library build.
 - **Single Responsibility (verification vs. build).** Standalone per-header compile checks belong
-  behind `SP_HEADER_CHECKS` (default `OFF`) and run in CI or explicit verification builds rather
-  than every consumer package build.
+  behind `SP_HEADER_CHECKS` (default `OFF`), which a verification build turns on, rather than in
+  every consumer package build.
 - **Dependency Inversion (shared build policy).** `include(SushiBuild)` supplies `LLD` linking,
   `-gline-tables-only`, CRT/STL ABI pinning, sanitizers, PCH reuse and unity test helpers in one
   place; `cmake/` retains only `SushiProfilerTiers.cmake`, `SushiProfilerModule.cmake` and package
@@ -85,10 +85,10 @@ library, and enable reused precompiled headers and unity test batching.
 
 | Id | Phase | State |
 | --- | --- | --- |
-| 1 | Adopt include(SushiBuild) on CMake 3.29 and remove duplicated ABI pinning, linker and build-policy files | building |
-| 2 | Gate standalone header checks behind SP_HEADER_CHECKS OFF via SushiHeaderChecks | building |
-| 3 | Share visibility-invariant sources through an object library across sushiprofiler and sushiprofiler_static | building |
-| 4 | Enable reused precompiled headers and unity batching for test targets | building |
+| 1 | Adopt include(SushiBuild) on CMake 3.29 and remove duplicated ABI pinning, linker and build-policy files | verified |
+| 2 | Gate standalone header checks behind SP_HEADER_CHECKS OFF via SushiHeaderChecks | verified |
+| 3 | Gate `sushiprofiler_static` behind `SP_BUILD_STATIC`, so a consumer of the shared library compiles each source once | verified |
+| 4 | Enable reused precompiled headers and unity batching for test targets | verified |
 
 ## Open questions
 
