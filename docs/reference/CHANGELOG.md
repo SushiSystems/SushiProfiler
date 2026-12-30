@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-30 — deps: Raised `sushicore` to 0.32.0, whose `setup` installs intel/llvm v7.2.1 instead of a nightly (`cli/pyproject.toml`).
 - 2026-12-30 — deps: Raised the `sushicore` that CI installs to 0.31.1 (`.github/constraints.txt`).
 - 2026-12-27 — cli: Added `sp build --keep-going`, which goes on after an error with every step that does not need the failed one; it needs `sushicore` 0.31.1.
 - 2026-12-27 — deps: Raised `sushicore` to 0.31.0, which reads both versions of a benchmark's results and leaves slowed rows out of a report (`cli/pyproject.toml`).
